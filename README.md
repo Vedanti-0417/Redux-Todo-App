@@ -1,21 +1,4 @@
-<<<<<<< HEAD
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
-=======
 # 🐱 Purrfect Tasks – Interactive Animated Todo App
 
 Purrfect Tasks is a creative and interactive Todo List application designed to make everyday task management fun, personalized, and visually delightful.
@@ -24,14 +7,14 @@ Unlike traditional Todo apps, it features an adorable animated cat mascot that s
 
 ## ✨ Features
 
-- 🐱 **Interactive Cat Mascot:** An animated sleeping cat that wakes up when tasks are added.
-- 🎨 **Customizable Themes:** Switch between different beautiful themes to match your mood.
-- 🌈 **Cat Color Customization:** Change the mascot's appearance with different color options.
-- 📸 **Personal Photo Upload:** Add your own profile photo for a personalized experience.
+- 🐱 **Interactive Cat Mascot:** An animated cat that sleeps and wakes up as you interact with your tasks.
+- 🎨 **Customizable Themes:** Switch between different beautiful themes.
+- 🌈 **Cat Color Customization:** Change the mascot's appearance.
+- 📸 **Personal Photo Upload:** Upload your own photo for a personalized experience.
 - ✅ **Task Management:** Add, complete, and delete daily tasks.
 - 🔍 **Task Filters:** Organize tasks using different filtering options.
-- 🎬 **Smooth Animations:** Beautiful transitions, interactive effects, and animated UI elements.
-- 📱 **Responsive Design:** Enjoy the application across different screen sizes.
+- 🎬 **Smooth Animations:** Enjoy animated transitions and interactive effects.
+- 📱 **Responsive Design:** Use the application across different screen sizes.
 
 ## 🛠️ Tech Stack
 
@@ -58,13 +41,13 @@ The goal of this project is to combine practical state management with creative 
 Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/Vedanti-0417/Redux-Todo-App.git
 ```
 
 Navigate to the project folder:
 
 ```bash
-cd purrfect-tasks
+cd Redux-Todo-App
 ```
 
 Install dependencies:
@@ -84,4 +67,3 @@ Open the local URL displayed in your terminal.
 ---
 
 Made with 💜, creativity, and a little cat magic! 🐾
->>>>>>> 626370918e547c3c7bf5fc05d59ebd5cc485a11e
