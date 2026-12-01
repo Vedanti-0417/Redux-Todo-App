@@ -17,15 +17,15 @@ function getContext() {
     if (!ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
+
         ctx = new AC();
         master = ctx.createGain();
         master.gain.value = 0.6;
         master.connect(ctx.destination);
     }
-    if (ctx.state === 'suspended') ctx.resume();
+
     return ctx;
 }
-
 // Browsers only allow audio after a user gesture, so warm it up on the first tap.
 if (typeof window !== 'undefined') {
     window.addEventListener('pointerdown', getContext, { once: true });
@@ -185,10 +185,23 @@ export const SOUNDS = {
     },
 };
 
-export function playCat(name) {
+export async function playCat(name) {
     if (!enabled) return;
+
     const c = getContext();
     if (!c) return;
+
+    try {
+        if (c.state === 'suspended') {
+            await c.resume();
+        }
+    } catch (error) {
+        console.error('Audio could not start:', error);
+        return;
+    }
+
+    if (c.state !== 'running') return;
+
     const t = c.currentTime + 0.02;
 
     if (name === 'purr') {
@@ -196,9 +209,11 @@ export function playCat(name) {
         stopPurr = purrSynth(c, master, t);
         return;
     }
+
     if (name === 'angry' && stopPurr) {
         stopPurr();
         stopPurr = null;
     }
+
     SOUNDS[name]?.(c, master, t);
 }
