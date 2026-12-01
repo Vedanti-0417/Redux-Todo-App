@@ -1,69 +1,16 @@
+# React + Vite
 
-# 🐱 Purrfect Tasks – Interactive Animated Todo App
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-Purrfect Tasks is a creative and interactive Todo List application designed to make everyday task management fun, personalized, and visually delightful.
+Currently, two official plugins are available:
 
-Unlike traditional Todo apps, it features an adorable animated cat mascot that sleeps peacefully when there are no tasks and wakes up when you start adding tasks! 💤
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## ✨ Features
+## React Compiler
 
-- 🐱 **Interactive Cat Mascot:** An animated cat that sleeps and wakes up as you interact with your tasks.
-- 🎨 **Customizable Themes:** Switch between different beautiful themes.
-- 🌈 **Cat Color Customization:** Change the mascot's appearance.
-- 📸 **Personal Photo Upload:** Upload your own photo for a personalized experience.
-- ✅ **Task Management:** Add, complete, and delete daily tasks.
-- 🔍 **Task Filters:** Organize tasks using different filtering options.
-- 🎬 **Smooth Animations:** Enjoy animated transitions and interactive effects.
-- 📱 **Responsive Design:** Use the application across different screen sizes.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## 🛠️ Tech Stack
+## Expanding the Oxlint configuration
 
-- React.js
-- Redux Toolkit
-- JavaScript
-- CSS3
-- Vite
-
-## 🎯 Project Goal
-
-The goal of this project is to combine practical state management with creative UI/UX design, making productivity feel less like a chore and more like a fun daily experience.
-
-## 💡 What I Learned
-
-- Managing application state using Redux Toolkit.
-- Building reusable React components.
-- Implementing interactive UI elements.
-- Working with CSS animations and transitions.
-- Creating customizable and responsive interfaces.
-
-## 🚀 Getting Started
-
-Clone the repository:
-
-```bash
-git clone https://github.com/Vedanti-0417/Redux-Todo-App.git
-```
-
-Navigate to the project folder:
-
-```bash
-cd Redux-Todo-App
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-Open the local URL displayed in your terminal.
-
----
-
-Made with 💜, creativity, and a little cat magic! 🐾
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.

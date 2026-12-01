@@ -1,13 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import AddForm from './AddForm';
 import AnimatedTitle from './AnimatedTitle';
+import Cat from './Cat';
 import Confetti from './Confetti';
 import FilterTabs from './FilterTabs';
 import Hearts from './Hearts';
-import Cat from './Cat';
 import Progress from './Progress';
 import TodoItem from './TodoItem';
+import { playCat, setSoundEnabled } from '../audio/catSounds';
+import { selectTheme } from '../features/theme/themeSlice';
 import { clearCompleted, selectFilter, selectTodos } from '../features/todo/todoSlice';
 
 const EMPTY_COPY = {
@@ -16,12 +18,20 @@ const EMPTY_COPY = {
     completed: ['No completed tasks', 'Tick a task off and it will show up here.'],
 };
 
+const MOTIVATE = [
+    'Nice paw-work! Keep going.',
+    'One down. You are on fire!',
+    'Meow-velous! What is next?',
+    'Look at you being productive.',
+];
 const PURR_LINES = [
     'Purrrr... right behind the ears, please.',
     'Mrrrow! Okay, five more minutes of this.',
     'Purr purr. Back to work now?',
     'You are my favourite human.',
 ];
+const ANGRY_POKE = ['Hssss! Do not poke the fluff.', 'Rrrow! Personal space, please.'];
+const ANGRY_DELETE = ['Grr... you gave up on that one?', 'Hmph. I wanted to see that one finished.'];
 
 const today = new Intl.DateTimeFormat(undefined, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
 
@@ -42,7 +52,10 @@ function catMessage(mood, active) {
 export default function Todo() {
     const todos = useSelector(selectTodos);
     const filter = useSelector(selectFilter);
+    const { sound } = useSelector(selectTheme);
     const dispatch = useDispatch();
+
+    useEffect(() => setSoundEnabled(sound), [sound]);
 
     const counts = useMemo(() => {
         const done = todos.filter((t) => t.isDone).length;
@@ -55,33 +68,67 @@ export default function Todo() {
         return todos;
     }, [todos, filter]);
 
-    const mood = counts.all === 0 ? 'sleepy' : counts.active === 0 ? 'happy' : 'idle';
+    const baseMood = counts.all === 0 ? 'sleepy' : counts.active === 0 ? 'happy' : 'idle';
 
-    // The cat cheers when you add or finish a task; confetti when everything is done.
+    // A temporary reaction from the cat: 'angry', 'purr' or a 'toast' (motivation).
+    const [override, setOverride] = useState(null);
+    const overrideTimer = useRef(null);
+    const lineCount = useRef(0);
+    const react = useCallback((kind, lines, ms = 2800) => {
+        setOverride({ kind, text: lines[lineCount.current++ % lines.length] });
+        clearTimeout(overrideTimer.current);
+        overrideTimer.current = setTimeout(() => setOverride(null), ms);
+    }, []);
+    useEffect(() => () => clearTimeout(overrideTimer.current), []);
+
+    // Sounds and reactions follow what changed in the task list.
     const prev = useRef(counts);
     const [cheerKey, setCheerKey] = useState(0);
     const [confettiKey, setConfettiKey] = useState(0);
     useEffect(() => {
         const p = prev.current;
-        if (counts.all > p.all || counts.completed > p.completed) setCheerKey((k) => k + 1);
-        if (counts.all > 0 && counts.active === 0 && p.active > 0) setConfettiKey((k) => k + 1);
-        prev.current = counts;
-    }, [counts]);
+        const added = counts.all > p.all;
+        const ticked = counts.completed > p.completed;
+        const removedUnfinished = counts.all < p.all && counts.active < p.active;
 
-    // Click the cat to pet it.
+        if (added || ticked) setCheerKey((k) => k + 1);
+
+        if (ticked && counts.active === 0 && p.active > 0) {
+            setConfettiKey((k) => k + 1);
+            playCat('victory');
+        } else if (ticked) {
+            playCat('chirp');
+            react('toast', MOTIVATE, 2600);
+        } else if (added) {
+            playCat('mew');
+        } else if (removedUnfinished) {
+            playCat('angry');
+            react('angry', ANGRY_DELETE);
+        }
+        prev.current = counts;
+    }, [counts, react]);
+
+    // Click the cat: purr and hearts. Poke it too fast and it gets angry.
     const [petKey, setPetKey] = useState(0);
-    const [purring, setPurring] = useState(false);
-    const purrTimer = useRef(null);
-    useEffect(() => () => clearTimeout(purrTimer.current), []);
+    const pokes = useRef([]);
     const pet = () => {
+        const now = Date.now();
+        pokes.current = [...pokes.current.filter((t) => now - t < 2000), now];
+
+        if (pokes.current.length >= 5) {
+            pokes.current = [];
+            playCat('angry');
+            react('angry', ANGRY_POKE);
+            return;
+        }
+        if (override?.kind !== 'purr') playCat('mew');
+        playCat('purr');
         setPetKey((k) => k + 1);
-        setPurring(true);
-        clearTimeout(purrTimer.current);
-        purrTimer.current = setTimeout(() => setPurring(false), 2800);
+        react('purr', PURR_LINES);
     };
 
-    const message = purring ? PURR_LINES[petKey % PURR_LINES.length] : catMessage(mood, counts.active);
-
+    const mood = override?.kind === 'angry' ? 'angry' : override?.kind === 'purr' ? 'happy' : baseMood;
+    const message = override?.text ?? catMessage(baseMood, counts.active);
     const [emptyTitle, emptyHint] = EMPTY_COPY[filter];
 
     return (
@@ -102,11 +149,11 @@ export default function Todo() {
             <div className="perch">
                 <div className="cat-wrap">
                     <button type="button" className="cat-btn" onClick={pet} aria-label="Pet Mochi the cat">
-                        <Cat mood={purring ? 'happy' : mood} cheerKey={cheerKey} purring={purring} />
+                        <Cat mood={mood} cheerKey={cheerKey} purring={override?.kind === 'purr'} />
                     </button>
                     {petKey > 0 && <Hearts key={petKey} />}
                 </div>
-                <p className="bubble" key={message}>
+                <p className="bubble" key={message} aria-live="polite">
                     {message}
                 </p>
             </div>

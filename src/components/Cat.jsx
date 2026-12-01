@@ -69,7 +69,19 @@ export default function Cat({ mood, cheerKey, purring = false }) {
                     <ellipse cx="86" cy="70" rx="7" ry="4" fill="var(--cat-ear)" opacity={mood === 'happy' ? 0.6 : 0.3} />
 
                     {/* eyes */}
-                    {mood === 'happy' ? (
+                    {mood === 'angry' ? (
+                        <g>
+                            {[45, 75].map((cx) => (
+                                <g key={cx}>
+                                    <circle cx={cx} cy="58" r="10" fill="var(--cat-eye)" stroke="#3a2a20" strokeWidth="1.2" />
+                                    <ellipse cx={cx} cy="58" rx="2" ry="7.5" fill="#1b1b2b" />
+                                </g>
+                            ))}
+                            <path d="M33 46L55 55.5V43H33Z" fill="var(--cat-fur)" />
+                            <path d="M87 46L65 55.5V43H87Z" fill="var(--cat-fur)" />
+                            <path d="M33 47L55 56M87 47L65 56" stroke="#3a2a20" strokeWidth="3.2" strokeLinecap="round" />
+                        </g>
+                    ) : mood === 'happy' ? (
                         <g fill="none" stroke="#3a2a20" strokeWidth="2.6" strokeLinecap="round">
                             <path d="M36 59Q45 49 54 59" />
                             <path d="M66 59Q75 49 84 59" />
@@ -89,7 +101,13 @@ export default function Cat({ mood, cheerKey, purring = false }) {
 
                     {/* short, flat Persian nose + mouth */}
                     <path d="M56 64Q60 61.5 64 64Q60 69 56 64Z" fill="var(--cat-nose)" />
-                    <path d="M60 68.5V71M60 71q-3.5 3.5-7 1M60 71q3.5 3.5 7 1" fill="none" stroke="var(--cat-shade)" strokeWidth="1.5" strokeLinecap="round" />
+                    <path
+                        d={mood === 'angry' ? 'M60 68.5V70M52 77q4-5 8-2q4-3 8 2' : 'M60 68.5V71M60 71q-3.5 3.5-7 1M60 71q3.5 3.5 7 1'}
+                        fill="none"
+                        stroke="var(--cat-shade)"
+                        strokeWidth={mood === 'angry' ? 2 : 1.5}
+                        strokeLinecap="round"
+                    />
 
                     {/* whiskers */}
                     <g stroke="var(--cat-shade)" strokeWidth="1" strokeLinecap="round" opacity=".8">
@@ -105,6 +123,17 @@ export default function Cat({ mood, cheerKey, purring = false }) {
                     <text x="96" y="20" className="z z2">z</text>
                     <text x="104" y="10" className="z z3">z</text>
                 </g>
+            )}
+
+            {mood === 'angry' && (
+                <path
+                    className="anger"
+                    d="M104 10q6 0 6 6M116 10q-6 0-6 6M104 26q6 0 6-6M116 26q-6 0-6-6"
+                    fill="none"
+                    stroke="#ff4d5a"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                />
             )}
 
             {mood === 'happy' && (

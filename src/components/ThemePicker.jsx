@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { CATS, THEMES } from '../features/theme/themes';
-import { removeCustomImage, selectTheme, setCat, setCustomImage, setTheme } from '../features/theme/themeSlice';
+import { removeCustomImage, selectTheme, setCat, setCustomImage, setTheme, toggleSound } from '../features/theme/themeSlice';
 
 // Shrinks big photos so they fit in localStorage and load fast.
 function readPhoto(file) {
@@ -26,7 +26,7 @@ function readPhoto(file) {
 }
 
 export default function ThemePicker() {
-    const { name, image, cat } = useSelector(selectTheme);
+    const { name, image, cat, sound } = useSelector(selectTheme);
     const dispatch = useDispatch();
     const [open, setOpen] = useState(false);
     const [error, setError] = useState('');
@@ -63,6 +63,19 @@ export default function ThemePicker() {
 
     return (
         <div className="themes" ref={root}>
+            <button
+                type="button"
+                className="themes__btn themes__btn--icon"
+                aria-pressed={sound}
+                aria-label={sound ? 'Mute cat sounds' : 'Unmute cat sounds'}
+                title={sound ? 'Sound on' : 'Sound off'}
+                onClick={() => dispatch(toggleSound())}
+            >
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                    <path d="M4 9v6h4l5 4V5L8 9H4z" />
+                    {sound ? <path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" /> : <path d="M16.5 9.5l5 5M21.5 9.5l-5 5" />}
+                </svg>
+            </button>
             <button type="button" className="themes__btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
                 <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                     <path d="M12 3a9 9 0 100 18c1.4 0 2-.9 2-1.8 0-1.2-1-1.5-1-2.7 0-1 .8-1.5 1.8-1.5H17a4 4 0 004-4c0-4.4-4-8-9-8z" />

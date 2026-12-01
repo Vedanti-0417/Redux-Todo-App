@@ -17,7 +17,8 @@ function loadState() {
             if (saved.theme && THEME_IDS.includes(saved.theme.name)) {
                 const image = saved.theme.image || null;
                 const cat = CAT_IDS.includes(saved.theme.cat) ? saved.theme.cat : 'snow';
-                out.theme = { name: !image && saved.theme.name === 'custom' ? 'forest' : saved.theme.name, image, cat };
+                const sound = typeof saved.theme.sound === 'boolean' ? saved.theme.sound : true;
+                out.theme = { name: !image && saved.theme.name === 'custom' ? 'forest' : saved.theme.name, image, cat, sound };
             }
             return Object.keys(out).length ? out : undefined;
         }
@@ -45,7 +46,7 @@ store.subscribe(() => {
     } catch {
         // Photo too big for storage? Keep tasks, drop the photo.
         try {
-            localStorage.setItem(KEY, JSON.stringify({ ...last, theme: { name: 'forest', image: null, cat: last.theme.cat } }));
+            localStorage.setItem(KEY, JSON.stringify({ ...last, theme: { name: 'forest', image: null, cat: last.theme.cat, sound: last.theme.sound } }));
         } catch {
             /* storage unavailable */
         }

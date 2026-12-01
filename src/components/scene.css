@@ -70,6 +70,11 @@
 .cat__tail { transform-origin: 0 100%; animation: wag 3.2s ease-in-out infinite; }
 .cat--happy .cat__tail, .cat__cheer .cat__tail { animation: wag 0.55s ease-in-out infinite; }
 .cat--sleepy .cat__tail { animation-duration: 6s; }
+.cat--angry .cat__float { animation: angryShake 0.09s linear infinite; }
+.cat--angry .cat__ear--l { animation: none; transform: rotate(-24deg); }
+.cat--angry .cat__ear--r { animation: none; transform: rotate(24deg); }
+.cat--angry .cat__tail { animation: wag 0.22s ease-in-out infinite; }
+.anger { animation: angerPulse 0.45s ease-in-out infinite alternate; transform-origin: center; }
 .cat--purr .cat__float { animation: purr 0.14s linear infinite; }
 .cat__ear--l { transform-origin: 80% 100%; animation: twitchL 7s ease-in-out infinite; }
 .cat__ear--r { transform-origin: 20% 100%; animation: twitchR 9s ease-in-out -3s infinite; }
@@ -89,6 +94,8 @@
   100% { transform: translateY(0) scale(1, 1); }
 }
 @keyframes purr { 0%, 100% { transform: translateX(-0.7px) scale(1.01); } 50% { transform: translateX(0.7px) scale(1); } }
+@keyframes angryShake { 0%, 100% { transform: translateX(-1.2px) scale(1.04); } 50% { transform: translateX(1.2px) scale(1.04); } }
+@keyframes angerPulse { from { transform: scale(0.8); } to { transform: scale(1.2); } }
 @keyframes blink { 0%, 92%, 100% { transform: scaleY(0); } 95% { transform: scaleY(1); } }
 @keyframes wag { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(9deg); } }
 @keyframes twitchL { 0%, 90%, 100% { transform: rotate(0); } 93% { transform: rotate(-9deg); } 96% { transform: rotate(3deg); } }

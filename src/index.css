@@ -172,8 +172,10 @@ button, input { font: inherit; color: inherit; }
 .card__footer { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; color: var(--muted); font-size: 0.9rem; }
 
 /* ---------- Theme picker ---------- */
-.themes { position: fixed; top: 16px; right: 16px; z-index: 30; }
+.themes { position: fixed; top: 16px; right: 16px; z-index: 30; display: flex; align-items: center; gap: 8px; }
 .themes__btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; background: rgba(10, 14, 30, 0.4); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px; backdrop-filter: blur(12px); font-weight: 500; cursor: pointer; transition: background-color 0.2s; }
+.themes__btn--icon { width: 40px; padding: 0; justify-content: center; }
+.themes__btn--icon[aria-pressed='false'] { opacity: 0.75; }
 .themes__btn:hover { background: rgba(10, 14, 30, 0.6); }
 .themes__btn:focus-visible { outline-color: #fff; }
 .themes__btn svg { fill: none; stroke: currentColor; stroke-width: 1.6; }
